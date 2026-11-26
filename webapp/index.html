@@ -3,14 +3,233 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#3EE6D2">
+<meta name="theme-color" content="#12061F">
 <title>Student IRK</title>
 <link rel="stylesheet" href="/style.css?v=18">
+<style>
+/* ===== GTA VI / VICE CITY THEME — подключать ПОСЛЕ style.css ===== */
+
+:root,
+:root[data-theme="light"],
+:root[data-theme="dark"]{
+  --cyan:#FF3D94; --cyan-dark:#FF6FB1; --cyan-light:#FFC46B;
+  --cyan-glow:rgba(255,61,148,.5);
+  --bg:#12061F; --bg-2:rgba(255,255,255,.06); --bg-3:rgba(255,255,255,.12);
+  --text:#FFF3F8; --text-2:#B9A0CF;
+  --divider:rgba(255,130,200,.16);
+  --red:#FF4D6D; --yellow:#FFC145; --green:#2EE6A6;
+  --card-bg:rgba(34,12,56,.68);
+  --header-bg-start:rgba(18,6,31,.94);
+  --header-bg-end:rgba(18,6,31,0);
+  --input-bg:rgba(255,255,255,.06);
+  --modal-bg:#1B0A31;
+  --toast-bg:#FFF3F8;
+  --splash-bg:#12061F;
+  --sch-hero-1:#7A1FA2; --sch-hero-2:#E6197A;
+  --shadow-sm:0 1px 0 rgba(255,255,255,.04) inset;
+  --shadow-md:0 10px 40px rgba(255,46,147,.25);
+  --sunset:linear-gradient(135deg,#E6197A 0%,#FF5A5F 55%,#FF9A3D 100%);
+  color-scheme:dark;
+}
+
+html,body{background:#12061F !important}
+body::before{
+  content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(120% 60% at 50% 108%, rgba(255,154,61,.55) 0%, rgba(255,61,148,.38) 38%, transparent 70%),
+    linear-gradient(180deg,#12061F 0%,#25093F 50%,#4A1259 80%,#8A2263 100%);
+}
+body::after{
+  content:'';position:fixed;left:-20%;right:-20%;bottom:0;height:34vh;z-index:-1;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,111,177,.16) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(0deg, rgba(255,111,177,.16) 0 1px, transparent 1px 34px);
+  transform:perspective(260px) rotateX(58deg);transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 90%);
+  mask-image:linear-gradient(to top,#000 10%,transparent 90%);
+}
+
+/* Заголовки: градиент заката */
+.header h1,.picker-title,.modal-title{
+  background:linear-gradient(90deg,#FF9A3D 0%,#FF3D94 55%,#B65CFF 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 14px rgba(255,61,148,.45));
+}
+.header-btn{background:rgba(255,255,255,.08);border-color:rgba(255,130,200,.3);color:#FFD3E8}
+
+/* Карточки — стекло */
+.card,.picker-item{
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,130,200,.2);
+  box-shadow:0 8px 30px rgba(10,0,25,.45), 0 0 0 1px rgba(255,255,255,.03) inset;
+}
+.card-title{color:#FFE3F0}
+.section-title{color:#FF9AC8;text-shadow:0 0 12px rgba(255,61,148,.5)}
+
+/* Кнопки */
+.btn{
+  background:var(--sunset);color:#fff;
+  box-shadow:0 6px 22px rgba(255,61,148,.5), 0 0 0 1px rgba(255,255,255,.18) inset;
+  text-shadow:0 1px 2px rgba(80,0,40,.35);
+}
+.btn-secondary{
+  background:rgba(255,255,255,.07);color:var(--text);text-shadow:none;
+  border:1px solid rgba(255,130,200,.28);box-shadow:none;
+}
+.btn-red{background:linear-gradient(135deg,#FF2E4D,#C4123A);box-shadow:0 6px 20px rgba(255,46,77,.45)}
+
+/* Активные состояния */
+.day-switch button.active,.tab-buttons button.active,.choice.active,
+.nav-btn.active,.sch-subj-chip.selected{
+  background:var(--sunset);color:#fff;border-color:transparent;
+  box-shadow:0 4px 18px rgba(255,61,148,.5);text-shadow:0 1px 2px rgba(80,0,40,.35);
+}
+.day-switch,.tab-buttons{background:rgba(255,255,255,.05);border-color:rgba(255,130,200,.2)}
+.choice,.sch-subj-chip{background:rgba(255,255,255,.06);color:var(--text);border-color:rgba(255,130,200,.22)}
+
+/* Нижнее меню */
+.bottom-nav{
+  background:rgba(24,8,44,.78);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border:1px solid rgba(255,130,200,.35);
+  box-shadow:0 10px 40px rgba(255,46,147,.3), 0 0 0 1px rgba(255,255,255,.04) inset;
+}
+.nav-btn{color:#B9A0CF}
+
+/* Инпуты, модалка */
+.input,.picker-search{background:rgba(255,255,255,.06);border-color:rgba(255,130,200,.22);color:var(--text)}
+.input::placeholder,.picker-search::placeholder{color:#8B72A3}
+.input:focus{border-color:#FF3D94;box-shadow:0 0 0 4px rgba(255,61,148,.2),0 0 18px rgba(255,61,148,.25)}
+.modal-backdrop{background:rgba(10,0,22,.72)}
+.modal-box{border-top:1px solid rgba(255,130,200,.4);box-shadow:0 -10px 50px rgba(255,46,147,.25)}
+.picker-header{background:transparent}
+.picker-back{background:rgba(255,255,255,.1);color:#FFD3E8}
+.picker-item.selected{border-color:#FF3D94;background:linear-gradient(135deg,rgba(255,61,148,.2),transparent)}
+.toast.info{background:#B65CFF}
+
+/* Виджеты */
+.weather-widget{
+  background:linear-gradient(135deg,#5B1BA8 0%,#B02A8F 100%);
+  box-shadow:0 8px 26px rgba(182,92,255,.35);border:1px solid rgba(255,255,255,.12);
+}
+.next-lesson-widget{
+  background:linear-gradient(135deg,#FF9A3D 0%,#FF3D94 60%,#B65CFF 130%);
+  color:#fff;box-shadow:0 10px 32px rgba(255,61,148,.5);
+  border:1px solid rgba(255,255,255,.2);
+}
+.next-lesson-widget::after{background:rgba(255,255,255,.22);box-shadow:0 0 40px rgba(255,220,150,.6)}
+.nlw-label,.nlw-meta{opacity:.9}
+.nlw-subject{text-shadow:0 2px 12px rgba(80,0,40,.4)}
+
+/* Расписание */
+.lesson-time{color:#FFB36B}
+.lesson-group{color:#FF8CC4}
+.att-circle{background:rgba(255,255,255,.06);border-color:rgba(255,130,200,.25);color:#B9A0CF}
+.att-circle.on-excused{background:#B65CFF;border-color:#B65CFF;box-shadow:0 4px 14px rgba(182,92,255,.5)}
+
+/* Задачи / заметки */
+.tasks-stat-box{background:rgba(255,255,255,.05);border-color:rgba(255,130,200,.2)}
+.tasks-stat-box .num{color:#FFB36B;text-shadow:0 0 16px rgba(255,154,61,.5)}
+.note-pinned{border-color:#FF3D94;background:linear-gradient(135deg,rgba(255,61,148,.14),var(--card-bg) 60%)}
+.note-pin-label{color:#FF8CC4;background:rgba(255,61,148,.2)}
+.task-card.prio-low{border-left-color:#3EE6D2}
+
+/* Стипендия */
+.sch-hero{
+  background:linear-gradient(135deg,#6A1FB0 0%,#E6197A 70%,#FF8A3D 130%);
+  box-shadow:0 14px 40px rgba(255,61,148,.4);border:1px solid rgba(255,255,255,.15);
+}
+.sch-hero-title{color:#FFE08A}
+.sch-hero-amount{text-shadow:0 2px 16px rgba(80,0,40,.4)}
+.att-sem-bar-fill{background:linear-gradient(90deg,#FF9A3D,#FF3D94)}
+
+/* ===== SPLASH: закат над Vice City ===== */
+#splash{
+  background:linear-gradient(180deg,#12061F 0%,#3A0F5C 45%,#C42A7A 78%,#FF8A3D 100%);
+  justify-content:center;gap:0;
+}
+#splash::before{background:none}
+.g6-sun{
+  position:absolute;left:50%;top:26%;width:230px;height:230px;margin-left:-115px;border-radius:50%;
+  background:linear-gradient(180deg,#FFE08A 0%,#FF9A3D 38%,#FF3D94 75%,#B65CFF 100%);
+  box-shadow:0 0 90px rgba(255,90,150,.8),0 0 200px rgba(255,154,61,.5);
+  -webkit-mask-image:linear-gradient(#000 0 50%,transparent 50%),repeating-linear-gradient(to bottom,#000 0 9px,transparent 9px 15px);
+  mask-image:linear-gradient(#000 0 50%,transparent 50%),repeating-linear-gradient(to bottom,#000 0 9px,transparent 9px 15px);
+  animation:g6Rise 1.8s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes g6Rise{from{transform:translateY(120px);opacity:0}to{transform:none;opacity:1}}
+.g6-grid{
+  position:absolute;left:-30%;right:-30%;bottom:0;height:38%;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 1px,transparent 1px 48px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.35) 0 1px,transparent 1px 36px),
+    linear-gradient(180deg,rgba(18,6,31,0),rgba(18,6,31,.85));
+  transform:perspective(300px) rotateX(62deg);transform-origin:50% 100%;
+}
+.g6-title{
+  position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;margin-top:34vh;
+  font-family:'Anton',sans-serif;font-style:italic;text-transform:uppercase;line-height:.95;
+  animation:g6Title 1.2s .9s cubic-bezier(.2,.8,.2,1) both;
+}
+.g6-title span{
+  font-size:52px;letter-spacing:4px;color:#fff;
+  text-shadow:0 0 30px rgba(255,61,148,.9),0 4px 0 rgba(120,0,70,.5);
+}
+.g6-title b{
+  font-weight:400;font-size:92px;letter-spacing:6px;
+  background:linear-gradient(180deg,#FFE08A 0%,#FF3D94 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 24px rgba(255,61,148,.7));
+}
+@keyframes g6Title{from{opacity:0;transform:scale(1.25);letter-spacing:18px}to{opacity:1;transform:none}}
+.g6-sub{
+  position:relative;z-index:2;margin-top:14px;font-size:12px;font-weight:800;letter-spacing:5px;
+  color:#FFE3F0;text-transform:uppercase;animation:g6Title 1s 1.5s both;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .g6-sun,.g6-title,.g6-sub{animation:none}
+}
+
+/* ===== пальмы и логотип ===== */
+.g6-palm{position:absolute;bottom:-12px;width:58vw;max-width:270px;height:auto;fill:#0D0316;z-index:1;
+  opacity:0;animation:g6Fade 1.2s .5s ease-out forwards;filter:drop-shadow(0 0 18px rgba(255,61,148,.35))}
+.g6-palm.l{left:-10%}
+.g6-palm.r{right:-10%;transform:scaleX(-1)}
+@keyframes g6Fade{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.g6-palm.r{animation-name:g6FadeR}
+@keyframes g6FadeR{from{opacity:0;transform:scaleX(-1) translateY(40px)}to{opacity:1;transform:scaleX(-1)}}
+.g6-title{margin-top:30vh}
+.g6-title b{
+  background:linear-gradient(180deg,#FFD36B 0%,#FF8A3D 30%,#FF3D94 65%,#9B5CFF 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 2px rgba(255,255,255,.9)) drop-shadow(0 8px 26px rgba(255,61,148,.75));
+}
+.g6-tag{
+  margin-top:10px;padding:3px 14px;border:2px solid rgba(255,255,255,.85);border-radius:4px;
+  font-family:'Anton',sans-serif;font-style:italic;font-size:15px;letter-spacing:6px;color:#fff;
+  text-shadow:0 0 12px rgba(255,61,148,.9);
+}
+@media (prefers-reduced-motion:reduce){.g6-palm{animation:none;opacity:1}}
+
+</style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
 
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="palm" viewBox="0 0 200 420">
+    <path d="M96 420 C102 320 92 220 108 112 L116 112 C102 224 112 322 118 420 Z"/>
+    <g transform="translate(112 112)">
+      <path transform="rotate(-165)" d="M0 0 Q44 -34 104 -2 Q50 -14 0 0Z"/>
+      <path transform="rotate(-135)" d="M0 0 Q44 -34 104 -2 Q50 -14 0 0Z"/>
+      <path transform="rotate(-100)" d="M0 0 Q44 -34 104 -2 Q50 -14 0 0Z"/>
+      <path transform="rotate(-60)" d="M0 0 Q44 -34 104 -2 Q50 -14 0 0Z"/>
+      <path transform="rotate(-25)" d="M0 0 Q44 -34 104 -2 Q50 -14 0 0Z"/>
+      <path transform="rotate(10)" d="M0 0 Q44 -34 104 -2 Q50 -14 0 0Z"/>
+      <path transform="rotate(40)" d="M0 0 Q44 -34 104 -2 Q50 -14 0 0Z"/>
+      <path transform="rotate(-190)" d="M0 0 Q44 -34 96 -2 Q50 -14 0 0Z"/>
+    </g>
+  </symbol>
   <symbol id="ic-schedule" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10 L21 10 M8 3 L8 7 M16 3 L16 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="ic-task" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 12 L11 15 L16 9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="ic-note" viewBox="0 0 24 24"><path d="M5 4 H17 L21 8 V20 H5 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9 H15 M8 13 H17 M8 17 H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
@@ -38,42 +257,13 @@
 </svg>
 
 <div id="splash">
-  <div class="splash-logo-wrap">
-    <svg class="splash-logo" viewBox="0 0 220 280" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="uFront" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#FFFFFF"/><stop offset="30%" stop-color="#E8FFFC"/>
-          <stop offset="70%" stop-color="#7FE9FF"/><stop offset="100%" stop-color="#3EE6D2"/>
-        </linearGradient>
-        <linearGradient id="uSide" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#1FB8A6"/><stop offset="100%" stop-color="#0E6A63"/>
-        </linearGradient>
-        <linearGradient id="uTop" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#A8F5EC"/><stop offset="100%" stop-color="#3EE6D2"/>
-        </linearGradient>
-        <filter id="uGlow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="8" result="blur"/>
-          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-        <filter id="uShadow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="12"/>
-        </filter>
-      </defs>
-      <ellipse cx="110" cy="245" rx="72" ry="12" fill="#0E6A63" opacity="0.35" filter="url(#uShadow)"/>
-      <g transform="translate(8, 8)">
-        <path d="M 55 40 L 55 180 C 55 215, 165 215, 165 180 L 165 40" fill="none" stroke="url(#uSide)" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M 110 40 L 110 200" fill="none" stroke="url(#uSide)" stroke-width="34" stroke-linecap="round"/>
-      </g>
-      <g transform="translate(0, -4)">
-        <path d="M 55 40 L 55 180 C 55 215, 165 215, 165 180 L 165 40" fill="none" stroke="url(#uTop)" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" opacity="0.6"/>
-      </g>
-      <g filter="url(#uGlow)">
-        <path d="M 55 40 L 55 180 C 55 215, 165 215, 165 180 L 165 40" fill="none" stroke="url(#uFront)" stroke-width="32" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M 110 40 L 110 200" fill="none" stroke="url(#uFront)" stroke-width="32" stroke-linecap="round"/>
-      </g>
-    </svg>
-  </div>
-  <div class="splash-text"><span>STUDENT</span> <span>IRK</span></div>
+  <div class="g6-sun"></div>
+  <div class="g6-grid"></div>
+  <svg class="g6-palm l" viewBox="0 0 200 420"><use href="#palm"/></svg>
+  <svg class="g6-palm r" viewBox="0 0 200 420"><use href="#palm"/></svg>
+  <div class="g6-title"><span>STUDENT</span><b>IRK</b></div>
+  <div class="g6-tag">ИРНИТУ</div>
+  <div class="g6-sub">Иркутск · 2026</div>
 </div>
 
 <div id="app" style="display:none">
@@ -105,6 +295,14 @@
 
 <div class="toast-wrap" id="toastWrap"></div>
 
-<script src="/app.js?v=18"></script>
+<script src="/app.js?v=19"></script>
+<script>
+try {
+  const t = window.Telegram.WebApp;
+  t.setHeaderColor('#12061F');
+  t.setBackgroundColor('#12061F');
+  if (t.setBottomBarColor) t.setBottomBarColor('#12061F');
+} catch (e) {}
+</script>
 </body>
 </html>
