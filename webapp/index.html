@@ -5,28 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0A0412">
 <title>Student IRK</title>
-<link rel="stylesheet" href="/style.css?v=20">
 <style>
-:root{
-  --pink:#FF2E8A; --pink-soft:#FF6FB1;
-  --orange:#FF8A3D; --purple:#8A2BE2;
-  --bg-deep:#0A0412; --bg-card:rgba(30,10,50,.72);
-  --text:#FFF3F8; --text-2:#B9A0CF;
-  --border-glow:rgba(255,110,180,.28);
-  --sunset:linear-gradient(135deg,#FF2E8A 0%,#FF5A5F 45%,#FF8A3D 100%);
-  --glass:blur(16px);
-  --shadow-card:0 10px 34px rgba(10,0,25,.55),0 0 0 1px rgba(255,255,255,.03) inset;
-  color-scheme:dark;
-}
+/* ============================================================
+   СБРОС И БАЗА (Встроено, чтобы не зависеть от style.css)
+   ============================================================ */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{
   margin:0;padding:0;min-height:100%;
-  background:var(--bg-deep);color:var(--text);
-  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:#0A0412;color:#FFF3F8;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
   overflow-x:hidden;-webkit-font-smoothing:antialiased;
 }
 
-/* ===== ФОН ===== */
+/* ============================================================
+   ФОН (Закат + сетка)
+   ============================================================ */
 body::before{
   content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
@@ -42,11 +35,11 @@ body::after{
   transform:perspective(280px) rotateX(60deg);transform-origin:50% 100%;
   -webkit-mask-image:linear-gradient(to top,#000 8%,transparent 92%);
   mask-image:linear-gradient(to top,#000 8%,transparent 92%);
-  animation:gridShift 18s linear infinite;
 }
-@keyframes gridShift{from{background-position:0 0,0 0}to{background-position:44px 0,0 32px}}
 
-/* ===== SPLASH ===== */
+/* ============================================================
+   SPLASH (Экран загрузки с логотипом GTA VI)
+   ============================================================ */
 #splash{
   position:fixed;inset:0;z-index:9999;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -67,11 +60,6 @@ body::after{
 }
 @keyframes vcSunRise{from{transform:translateY(140px) scale(.9);opacity:0}to{transform:none;opacity:1}}
 
-.vc-horizon{
-  position:absolute;left:0;right:0;top:calc(24% + 105px);height:2px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);
-  filter:blur(1px);opacity:.7;
-}
 .vc-grid{
   position:absolute;left:-35%;right:-35%;bottom:0;height:42%;
   background:
@@ -79,10 +67,7 @@ body::after{
     repeating-linear-gradient(0deg,rgba(255,255,255,.32) 0 1px,transparent 1px 38px),
     linear-gradient(180deg,rgba(10,4,18,0),rgba(10,4,18,.9));
   transform:perspective(320px) rotateX(64deg);transform-origin:50% 100%;
-  animation:vcGrid 3s linear infinite;
 }
-@keyframes vcGrid{from{background-position:0 0,0 0,0 0}to{background-position:50px 0,0 38px,0 0}}
-
 .vc-palm{
   position:absolute;bottom:-10px;width:52vw;max-width:250px;height:auto;
   fill:#080310;z-index:2;opacity:0;
@@ -93,42 +78,43 @@ body::after{
 @keyframes vcPalmL{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:none}}
 @keyframes vcPalmR{from{opacity:0;transform:scaleX(-1) translateY(50px)}to{opacity:1;transform:scaleX(-1)}}
 
-/* Логотип — прозрачный белый со светящейся обводкой */
+/* Логотип как в GTA VI */
 .vc-logo{
   position:relative;z-index:3;
   display:flex;flex-direction:column;align-items:center;
-  margin-top:26vh;text-align:center;
+  margin-top:20vh;text-align:center;
   animation:vcLogoIn 1.2s .6s cubic-bezier(.2,.9,.2,1) both;
 }
-@keyframes vcLogoIn{from{opacity:0;transform:scale(1.3);letter-spacing:20px}to{opacity:1;transform:none}}
+@keyframes vcLogoIn{from{opacity:0;transform:scale(1.1);letter-spacing:20px}to{opacity:1;transform:none}}
 
-.vc-logo .l1{
-  font-family:'Anton','Impact',sans-serif;font-style:italic;font-weight:400;
-  font-size:clamp(36px,11vw,58px);letter-spacing:5px;line-height:1;
-  color:transparent;
-  -webkit-text-stroke:2px #ffffff;
-  text-shadow:
-    0 0 6px rgba(255,255,255,.95),
-    0 0 18px rgba(255,255,255,.75),
-    0 0 36px rgba(255,110,180,.85),
-    0 0 64px rgba(255,46,138,.6);
-  text-transform:uppercase;
+.vc-logo-text {
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: clamp(40px, 13vw, 70px);
+  line-height: 0.85;
+  text-transform: uppercase;
+  margin: 0;
+  color: #ffffff;
+  
+  /* Многослойная обводка как в GTA VI */
+  -webkit-text-stroke: 2.5px #120b22; 
+  text-shadow: 
+    0 0 0 #120b22, 
+    3px 3px 0 #120b22, -3px -3px 0 #120b22, 3px -3px 0 #120b22, -3px 3px 0 #120b22,
+    0 0 15px rgba(255, 46, 138, 0.8);
+    
+  /* Градиент внутри букв */
+  background: linear-gradient(180deg, #FFE8A3 0%, #FF6B9E 40%, #A955FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
 }
-.vc-logo .l2{
-  font-family:'Anton','Impact',sans-serif;font-style:italic;font-weight:400;
-  font-size:clamp(64px,20vw,108px);letter-spacing:6px;line-height:.92;
-  color:transparent;
-  -webkit-text-stroke:2.5px #ffffff;
-  text-shadow:
-    0 0 8px rgba(255,255,255,.95),
-    0 0 22px rgba(255,255,255,.8),
-    0 0 44px rgba(255,110,180,.9),
-    0 0 80px rgba(255,46,138,.7);
-  text-transform:uppercase;
+.vc-logo-text.irk {
+  font-size: clamp(80px, 26vw, 140px);
+  margin-top: -10px;
 }
 
 .vc-loader{
-  position:relative;z-index:3;margin-top:30px;width:150px;height:3px;
+  position:relative;z-index:3;margin-top:40px;width:150px;height:4px;
   background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden;
   animation:vcLogoIn 1s 1.4s both;
 }
@@ -139,13 +125,16 @@ body::after{
 }
 @keyframes vcLoad{0%{transform:translateX(-120%)}100%{transform:translateX(420%)}}
 
-@media (prefers-reduced-motion:reduce){
-  .vc-sun,.vc-logo,.vc-loader,.vc-palm,.vc-grid,body::after{animation:none!important;opacity:1!important}
-  .vc-palm.r{transform:scaleX(-1)}
+/* ============================================================
+   APP (ИНТЕРФЕЙС)
+   ============================================================ */
+#app{
+  display:none; /* Управляется JS */
+  position:relative;
+  z-index:1;
+  min-height:100vh;
+  padding-bottom:96px;
 }
-
-/* ===== APP ===== */
-#app{display:none;position:relative;z-index:1;min-height:100vh;padding-bottom:96px}
 
 .header{
   position:sticky;top:0;z-index:100;
@@ -158,16 +147,12 @@ body::after{
   margin:0;font-size:22px;font-weight:900;letter-spacing:.5px;
   background:linear-gradient(90deg,#FFD36B 0%,#FF2E8A 55%,#B65CFF 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 2px 12px rgba(255,46,138,.4));
 }
 .header-btn{
   display:grid;place-items:center;width:40px;height:40px;
-  border-radius:12px;border:1px solid var(--border-glow);
-  background:rgba(255,255,255,.07);color:#FFD3E8;
-  cursor:pointer;transition:transform .15s ease,background .2s ease;
+  border-radius:12px;border:1px solid rgba(255,110,180,.28);
+  background:rgba(255,255,255,.07);color:#FFD3E8;cursor:pointer;
 }
-.header-btn:active{transform:scale(.9)}
-.header-btn svg{width:20px;height:20px}
 
 .content{padding:6px 16px 24px;display:flex;flex-direction:column;gap:14px}
 
@@ -180,24 +165,12 @@ body::after{
 
 .card{
   position:relative;overflow:hidden;border-radius:20px;padding:18px;
-  background:var(--bg-card);border:1px solid var(--border-glow);
-  -webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);
-  box-shadow:var(--shadow-card);
+  background:rgba(30,10,50,.72);border:1px solid rgba(255,110,180,.28);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:0 10px 34px rgba(10,0,25,.55),0 0 0 1px rgba(255,255,255,.03) inset;
   animation:cardIn .45s cubic-bezier(.2,.9,.2,1) both;
 }
 @keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
-.card-title{font-size:16px;font-weight:800;color:#FFE3F0;margin:0 0 6px}
-
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:13px 20px;border:none;border-radius:14px;
-  font-size:15px;font-weight:800;letter-spacing:.3px;
-  background:var(--sunset);color:#fff;cursor:pointer;
-  box-shadow:0 6px 22px rgba(255,46,138,.5),0 0 0 1px rgba(255,255,255,.18) inset;
-  text-shadow:0 1px 2px rgba(80,0,40,.4);
-  transition:transform .14s ease;
-}
-.btn:active{transform:scale(.96)}
 
 .bottom-nav{
   position:fixed;left:12px;right:12px;
@@ -213,48 +186,15 @@ body::after{
   flex:1;padding:7px 4px;border:none;border-radius:14px;
   background:transparent;color:#B9A0CF;
   font-size:10px;font-weight:700;cursor:pointer;
-  transition:color .2s ease,background .2s ease;
 }
 .nav-btn svg{width:22px;height:22px}
 .nav-btn.active{color:#fff;background:rgba(255,46,138,.18)}
-.nav-btn:active{transform:scale(.92)}
-
-.modal{position:fixed;inset:0;z-index:200}
-.modal-backdrop{position:absolute;inset:0;background:rgba(6,0,16,.78);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.modal-box{
-  position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow-y:auto;
-  padding:22px 18px calc(env(safe-area-inset-bottom,0px) + 22px);
-  border-radius:26px 26px 0 0;
-  background:linear-gradient(180deg,#1B0A31 0%,#140625 100%);
-  border-top:1px solid rgba(255,130,200,.4);
-  box-shadow:0 -10px 50px rgba(255,46,147,.25);
-  animation:slideUp .35s cubic-bezier(.2,.9,.2,1);
-}
-@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
-.modal-title{
-  font-size:19px;font-weight:900;margin-bottom:14px;
-  background:linear-gradient(90deg,#FF9A3D 0%,#FF2E8A 55%,#B65CFF 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-
-.toast-wrap{
-  position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);
-  left:50%;transform:translateX(-50%);
-  z-index:300;display:flex;flex-direction:column;gap:8px;
-  width:min(92vw,420px);pointer-events:none;
-}
-.toast{
-  padding:13px 18px;border-radius:13px;
-  background:#FFF3F8;color:#1A0730;font-size:14px;font-weight:700;
-  box-shadow:0 8px 30px rgba(0,0,0,.4);
-  animation:toastIn .3s cubic-bezier(.2,.9,.2,1);
-}
-@keyframes toastIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
 
+<!-- SVG Иконки -->
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
   <symbol id="palm" viewBox="0 0 200 420">
     <path d="M96 420 C102 320 92 220 108 112 L116 112 C102 224 112 322 118 420 Z"/>
@@ -273,7 +213,6 @@ body::after{
   <symbol id="ic-task" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 12 L11 15 L16 9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="ic-note" viewBox="0 0 24 24"><path d="M5 4 H17 L21 8 V20 H5 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9 H15 M8 13 H17 M8 17 H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="ic-ai" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="12" r="1.6" fill="currentColor"/><circle cx="15" cy="12" r="1.6" fill="currentColor"/><path d="M12 2 L12 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="2" r="1.4" fill="currentColor"/></symbol>
-  <symbol id="ic-admin" viewBox="0 0 24 24"><path d="M12 3 L20 6 V12 C20 17, 16 20, 12 21 C8 20, 4 17, 4 12 V6 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12 L11 14 L15 10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="ic-profile" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 20 C4 16, 8 14, 12 14 C16 14, 20 16, 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="ic-refresh" viewBox="0 0 24 24"><path d="M20 12 A8 8 0 1 1 16 5.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 2 L20 5.5 L16 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
@@ -281,13 +220,13 @@ body::after{
 <!-- SPLASH -->
 <div id="splash">
   <div class="vc-sun"></div>
-  <div class="vc-horizon"></div>
   <div class="vc-grid"></div>
   <svg class="vc-palm l" viewBox="0 0 200 420"><use href="#palm"/></svg>
   <svg class="vc-palm r" viewBox="0 0 200 420"><use href="#palm"/></svg>
+  
   <div class="vc-logo">
-    <span class="l1">Student</span>
-    <b class="l2">IRK</b>
+    <div class="vc-logo-text">Student</div>
+    <div class="vc-logo-text irk">IRK</div>
     <div class="vc-loader"></div>
   </div>
 </div>
@@ -296,41 +235,37 @@ body::after{
 <div id="app">
   <header class="header">
     <h1 id="page-title">Расписание</h1>
-    <button class="header-btn" id="refresh-btn" title="Обновить"><svg width="20" height="20"><use href="#ic-refresh"/></svg></button>
+    <button class="header-btn" id="refresh-btn"><svg width="20" height="20"><use href="#ic-refresh"/></svg></button>
   </header>
   <main class="content" id="content">
-    <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
   </main>
   <nav class="bottom-nav" id="bottom-nav">
     <button class="nav-btn" data-tab="schedule"><svg width="22" height="22"><use href="#ic-schedule"/></svg><span>Пары</span></button>
     <button class="nav-btn" data-tab="tasks"><svg width="22" height="22"><use href="#ic-task"/></svg><span>Задачи</span></button>
     <button class="nav-btn" data-tab="notes"><svg width="22" height="22"><use href="#ic-note"/></svg><span>Заметки</span></button>
     <button class="nav-btn" data-tab="ai"><svg width="22" height="22"><use href="#ic-ai"/></svg><span>AI</span></button>
-    <button class="nav-btn" data-tab="admin" style="display:none"><svg width="22" height="22"><use href="#ic-admin"/></svg><span>Админ</span></button>
     <button class="nav-btn" data-tab="profile"><svg width="22" height="22"><use href="#ic-profile"/></svg><span>Профиль</span></button>
   </nav>
 </div>
 
-<div class="modal" id="modal" style="display:none">
-  <div class="modal-backdrop"></div>
-  <div class="modal-box">
-    <div class="modal-title" id="modalTitle"></div>
-    <div class="modal-body" id="modalBody"></div>
-    <div class="modal-actions" id="modalActions"></div>
-  </div>
-</div>
-
-<div class="toast-wrap" id="toastWrap"></div>
-
-<script src="/app.js?v=20"></script>
+<!-- ГЛУШИЛКА ОШИБОК И ЗАГРУЗКА -->
 <script>
-try {
-  const t = window.Telegram.WebApp;
-  t.setHeaderColor('#0A0412');
-  t.setBackgroundColor('#0A0412');
-  if (t.setBottomBarColor) t.setBottomBarColor('#0A0412');
-} catch (e) {}
+// 1. Перехватываем ошибки, чтобы экран не был пустым
+window.addEventListener('error', function(e) {
+  console.error('[APP ERROR]', e.message);
+  var content = document.getElementById('content');
+  if (content && !content.querySelector('.card')) {
+    content.innerHTML = `
+      <div class="card">
+        <div style="color:#FF8CC4;font-weight:bold;margin-bottom:8px;">Ошибка загрузки данных</div>
+        <div style="font-size:13px;color:#ccc;">${e.message || 'Скрипт не смог загрузиться'}</div>
+      </div>`;
+  }
+});
 
+// 2. Функция скрытия Splash
 (function(){
   var splash = document.getElementById('splash');
   var app = document.getElementById('app');
@@ -342,20 +277,31 @@ try {
     finished = true;
     splash.classList.add('hide');
     app.style.display = 'block';
-    // Жёстко убираем splash из потока через 700мс
     setTimeout(function(){ splash.style.display = 'none'; }, 700);
   }
 
-  // 1) Если app.js упал — всё равно покажем приложение через 3 сек
+  // Страховка: если app.js вообще не ответил через 3 секунды - показываем интерфейс
   setTimeout(finish, 3000);
 
-  // 2) Основной путь: после загрузки window
+  // Нормальная загрузка
   if (document.readyState === 'complete') {
-    setTimeout(finish, 1500);
+    setTimeout(finish, 1600);
   } else {
-    window.addEventListener('load', function(){ setTimeout(finish, 1500); });
+    window.addEventListener('load', function(){ setTimeout(finish, 1600); });
   }
 })();
+</script>
+
+<!-- СКРИПТ БОТА -->
+<script src="/app.js?v=21"></script>
+<script>
+  // Инициализация Telegram
+  try {
+    const t = window.Telegram.WebApp;
+    t.setHeaderColor('#0A0412');
+    t.setBackgroundColor('#0A0412');
+    if (t.setBottomBarColor) t.setBottomBarColor('#0A0412');
+  } catch (e) {}
 </script>
 </body>
 </html>
