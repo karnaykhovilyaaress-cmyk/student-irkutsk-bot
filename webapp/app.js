@@ -15,23 +15,7 @@ function applyColorScheme() {
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', scheme === 'dark' ? '#0F1418' : '#3EE6D2');
 }
-applyColorScheme();
-try { tg.onEvent('themeChanged', applyColorScheme); } catch(e){}
-try {
-  if (window.matchMedia) {
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-      if (!tg.colorScheme) applyColorScheme();
-    });
-  }
-} catch(e){}
 
-setTimeout(() => {
-  const sp = document.getElementById('splash');
-  const app = document.getElementById('app');
-  if (sp) sp.classList.add('hide');
-  if (app) app.style.display = '';
-  setTimeout(() => { if (sp) sp.remove(); }, 600);
-}, 3700);
 
 const state = {
   tab:'schedule', loading:false, error:null, user:tgUser, isAdmin:false,
